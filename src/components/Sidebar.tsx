@@ -26,7 +26,7 @@ interface SidebarProps {
 
 export function Sidebar({ activeSection, onNavigate }: SidebarProps) {
   return (
-    <aside className="hidden lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[38%] lg:flex-col lg:justify-between lg:py-20 lg:pr-10">
+    <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[36%] lg:shrink-0 lg:flex-col lg:justify-between lg:overflow-x-hidden lg:overflow-y-auto lg:py-[clamp(1.5rem,4.5vh,4.5rem)] lg:pr-8">
       <div>
         {/* Identity & availability */}
         <motion.div
@@ -34,7 +34,7 @@ export function Sidebar({ activeSection, onNavigate }: SidebarProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)]">
+          <div className="mb-[clamp(0.75rem,2vh,1.25rem)] inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)]">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
@@ -42,7 +42,7 @@ export function Sidebar({ activeSection, onNavigate }: SidebarProps) {
             {PROFILE.availability}
           </div>
 
-          <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text)] xl:text-[2.75rem] xl:leading-[1.08]">
+          <h1 className="text-[clamp(1.9rem,4.4vh,2.7rem)] font-extrabold leading-[1.08] tracking-tight text-[var(--text)]">
             <a
               href="#about"
               onClick={(e) => {
@@ -54,10 +54,10 @@ export function Sidebar({ activeSection, onNavigate }: SidebarProps) {
               {PROFILE.name}
             </a>
           </h1>
-          <p className="mt-2.5 text-lg font-semibold text-[var(--accent)]">
+          <p className="mt-[clamp(0.35rem,1vh,0.625rem)] text-[clamp(1rem,2.1vh,1.125rem)] font-semibold text-[var(--accent)]">
             {PROFILE.role}
           </p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
+          <p className="mt-[clamp(0.5rem,1.5vh,1rem)] max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
             {PROFILE.tagline}
           </p>
         </motion.div>
@@ -68,31 +68,32 @@ export function Sidebar({ activeSection, onNavigate }: SidebarProps) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12"
+          className="mt-[clamp(1.25rem,3.8vh,3rem)]"
         >
-          <ul className="space-y-1">
+          <ul className="flex flex-col items-start space-y-0.5">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
+                    aria-current={isActive ? "location" : undefined}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(item.id);
                     }}
-                    className={`group flex items-center gap-3 py-2 text-sm transition-colors ${
+                    className={`group inline-flex w-fit items-center gap-3 rounded-lg py-[clamp(0.3rem,0.85vh,0.48rem)] pr-3 text-sm transition-colors ${
                       isActive
                         ? "font-semibold text-[var(--text)]"
                         : "font-medium text-[var(--text-muted)] hover:text-[var(--text)]"
                     }`}
                   >
-                    <span className="relative flex h-px w-8 items-center">
+                    <span className="relative flex h-px w-8 shrink-0 items-center">
                       <span
-                        className={`h-px w-full transition-colors ${
+                        className={`h-px transition-all duration-200 ${
                           isActive
-                            ? "bg-[var(--accent)]"
-                            : "bg-[var(--border-strong)] group-hover:bg-[var(--text-muted)]"
+                            ? "w-8 bg-[var(--accent)]"
+                            : "w-5 bg-[var(--border-strong)] group-hover:w-7 group-hover:bg-[var(--text-muted)]"
                         }`}
                       />
                       {isActive && (
@@ -107,10 +108,16 @@ export function Sidebar({ activeSection, onNavigate }: SidebarProps) {
                         />
                       )}
                     </span>
-                    <span className="font-mono text-[11px] tracking-wider text-[var(--accent)] opacity-80">
+                    <span
+                      className={`font-mono text-[11px] tracking-wider transition-opacity ${
+                        isActive
+                          ? "text-[var(--accent)] opacity-100"
+                          : "text-[var(--accent)] opacity-65 group-hover:opacity-100"
+                      }`}
+                    >
                       {item.index}
                     </span>
-                    <span className="tracking-wide uppercase text-xs">
+                    <span className="text-xs uppercase tracking-wide">
                       {item.label}
                     </span>
                   </a>
@@ -125,7 +132,7 @@ export function Sidebar({ activeSection, onNavigate }: SidebarProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 flex flex-wrap items-center gap-3"
+          className="mt-[clamp(1.1rem,3vh,2.5rem)] flex flex-wrap items-center gap-3"
         >
           <motion.a
             href={PROFILE.resumePath}
@@ -133,7 +140,7 @@ export function Sidebar({ activeSection, onNavigate }: SidebarProps) {
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 450, damping: 24 }}
-            className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-hover)] dark:text-slate-950"
+            className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-hover)] dark:text-slate-950"
           >
             <Download className="h-4 w-4" />
             Resume
@@ -147,7 +154,7 @@ export function Sidebar({ activeSection, onNavigate }: SidebarProps) {
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 450, damping: 24 }}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
           >
             Let&apos;s talk
             <ArrowUpRight className="h-4 w-4" />
@@ -160,7 +167,7 @@ export function Sidebar({ activeSection, onNavigate }: SidebarProps) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.25 }}
-        className="mt-10 flex items-center justify-between border-t border-[var(--border)] pt-6"
+        className="mt-[clamp(1rem,2.5vh,2rem)] flex shrink-0 items-center justify-between border-t border-[var(--border)] pt-[clamp(0.75rem,2vh,1.5rem)]"
       >
         <div className="flex items-center gap-2">
           <a

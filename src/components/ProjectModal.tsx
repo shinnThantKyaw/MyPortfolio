@@ -291,10 +291,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       href={project.links.live}
                       target="_blank"
                       rel="noreferrer"
+                      title={project.links.live}
                       className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] dark:text-slate-950"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
-                      Live Demo
+                      {project.links.liveSecondary ? "Live Demo 1" : "Live Demo"}
+                    </a>
+                  )}
+                  {project.links.liveSecondary && (
+                    <a
+                      href={project.links.liveSecondary}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={project.links.liveSecondary}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-white dark:hover:text-slate-950"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      Live Demo 2
                     </a>
                   )}
                 </div>

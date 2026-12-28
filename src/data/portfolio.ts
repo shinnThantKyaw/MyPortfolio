@@ -33,6 +33,7 @@ export interface Project {
   links: {
     github: string;
     live?: string;
+    liveSecondary?: string;
   };
   orientation: ProjectOrientation;
   /** Screenshots shown on the card preview (1 for landscape, 3 fanned for portrait). */
@@ -344,7 +345,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     type: "team",
     teamSize: 8,
-    status: "In Progress",
+    status: "Deployed",
     pitch:
       "Burmese-first pass-and-play social deduction PWA helping friend groups run offline imposter games seamlessly.",
     roleTitle: "Frontend Developer (Core Game Flow, PWA & Logic)",
@@ -382,6 +383,8 @@ export const PROJECTS: Project[] = [
     tags: ["React", "TypeScript", "Zustand", "PWA", "Tailwind"],
     links: {
       github: "https://github.com/one-project-one-month/wazanerlingara",
+      live: "https://wazanerlingara.vercel.app",
+      liveSecondary: "https://wazanerlingara.one-project-one-month.com",
     },
     orientation: "portrait",
     coverImages: [
